@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#060714">
+<title>Piano teacher</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="play">
+  <canvas id="fall" aria-label="Notes flying toward a keyboard"></canvas>
+  <div id="paper" hidden><i id="now"></i><canvas id="sheet" aria-label="Sheet music"></canvas></div>
+  <div id="hud" hidden>
+    <div id="track"><i id="progress"></i></div>
+    <div id="combo"><b id="streak">0</b><div><span>streak</span><em id="multi">x1</em><div id="pips"><i></i><i></i><i></i><i></i><i></i></div></div></div>
+    <div id="mid"><div id="pop"></div><p id="say" role="status"></p></div>
+    <div id="points"><div><b id="score">0</b><span>score</span></div><div class="row"><button id="skip">Skip note</button><button id="pause">Pause</button></div></div>
+  </div>
+
+  <section id="menu" class="sheet">
+    <h1>Pick a song</h1>
+    <div id="songs" role="group" aria-label="Song"></div>
+    <div class="opts">
+      <div class="seg" id="lvl" role="group" aria-label="Level"><button data-v="1" aria-pressed="true">Level 1: tune</button><button data-v="2" aria-pressed="false">Level 2: two hands</button><button data-v="3" aria-pressed="false">Level 3: chords</button></div>
+      <div class="seg" id="speed" role="group" aria-label="Speed"><button data-v="0.5" aria-pressed="true">Half speed</button><button data-v="0.75" aria-pressed="false">Slower</button><button data-v="1" aria-pressed="false">Full speed</button></div>
+      <div class="seg" id="help" role="group" aria-label="Help"><button data-v="1" aria-pressed="true">Full help</button><button data-v="2" aria-pressed="false">No note names</button><button data-v="3" aria-pressed="false">Sheet only</button></div>
+    </div>
+    <button id="go" class="main">Play</button>
+    <p id="note" role="status">Play on your real piano. The song waits until you hit the right key.</p>
+    <button class="link" data-view="check">Listening check</button>
+  </section>
+
+  <section id="paused" class="sheet" hidden>
+    <h1>Paused</h1>
+    <div class="row"><button id="resume" class="main">Keep playing</button><button class="again">Start over</button><button class="songs">Choose a song</button></div>
+  </section>
+
+  <section id="done" class="sheet" hidden>
+    <div id="stars" role="img"></div>
+    <h1 id="dtitle"></h1>
+    <dl id="stats"></dl>
+    <div class="row"><button class="again main">Play again</button><button class="songs">Choose a song</button></div>
+  </section>
+</main>
+
+<main id="check" hidden>
+  <div class="bar">
+    <button data-view="play">Back to songs</button>
+    <button id="cgo" class="main">Start check</button><button id="redo" disabled>I misplayed, redo last</button><button id="cskip" disabled>Skip</button>
+    <p id="csay" role="status">Play 36 notes and chords as they are shown. It takes about three minutes and shows how well the app hears your piano.</p>
+  </div>
+  <div id="ask"><h1 id="want">Ready</h1><p id="verdict"></p></div>
+  <div id="result" hidden></div>
+  <canvas id="keys" aria-label="Keyboard showing which keys to play"></canvas>
+</main>
+<div id="mic"><span id="level"><i></i></span><span id="micstate">Microphone off</span></div>
+<script src="matcher.js"></script><script src="songs.js"></script><script src="listen.js"></script><script src="sheet.js"></script><script src="draw.js"></script><script src="app.js"></script>
+</body>
+</html>
