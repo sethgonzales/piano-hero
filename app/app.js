@@ -1,4 +1,4 @@
-{
+(() => {
   const $ = i => document.getElementById(i), full = (m, key) => Songs.name(m, key) + (Math.floor(m / 12) - 1);
   let view = 'play', costs = [], fonts = 0;
 
@@ -252,4 +252,4 @@
   for (const f of ['700 20px Oxanium', '40px Bravura']) document.fonts.load(f, f.includes('Bravura') ? '\uE050' : 'C').then(() => fonts++, () => {});
   requestAnimationFrame(loop);
   window.App = { Play, Check }; // for tests
-}
+})();

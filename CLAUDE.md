@@ -9,4 +9,5 @@ A browser app that teaches songs on a real piano. `README.md` explains it, and `
 - Plain HTML, CSS and JavaScript in `app/`. No build step, no CDN. It must stay fast on an older iPad.
 - No sounds from the app while it is listening.
 - Never put songs still under copyright in the repo.
-- After changing songs or notation run `node experiments/sheet-test.cjs`. After changing `matcher.js` run `play-song.cjs` and `wrong-notes.cjs` in `experiments/`.
+- One code path for computers and iPads: no device checks. Test in Safari as well as Chrome.
+- After changing `mic-worklet.js` run `node experiments/rate-test.cjs`. After changing songs or notation run `node experiments/sheet-test.cjs`. After changing `matcher.js` run `play-song.cjs` and `wrong-notes.cjs` in `experiments/`.
