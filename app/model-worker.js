@@ -1,6 +1,11 @@
 // Runs the note model beside the page. One step per 16 ms of sound; each step carries its state to the next.
 importScripts('vendor/ort.wasm.min.js', 'tables.js');
 ort.env.wasm.numThreads = 1;
+// ONNX Runtime reserves 4 GB of address space up front, and iPads refuse: "RangeError: Out of memory".
+// The model uses about 30 MB, so cap the reservation. Pages are 64 KB: 1024 is 64 MB.
+const Memory = WebAssembly.Memory, MOST = 1024;
+WebAssembly.Memory = function (d) { return new Memory(d.maximum > MOST ? { ...d, maximum: MOST } : d); };
+WebAssembly.Memory.prototype = Memory.prototype; // so "instanceof" still works
 ort.env.wasm.wasmPaths = new URL('vendor/', location.href).href;
 const T = (data, dims) => new ort.Tensor('float32', data, dims);
 let session, state, queue = [], busy = false;
