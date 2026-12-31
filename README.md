@@ -17,6 +17,10 @@ It runs in a web browser on a computer or an iPad.
 
 ## Run it
 
+**Play it online:** https://sethgonzales.github.io/piano-hero/
+
+To run it on your own computer instead:
+
 You need [Node.js](https://nodejs.org) and a recent browser. There is nothing to install or build.
 
 ```sh
@@ -25,7 +29,7 @@ node serve.js
 
 Open http://localhost:8300, pick a song, press **Play** and allow the microphone. If the port is taken, run `PORT=8301 node serve.js`.
 
-**On an iPad:** it needs iPadOS 16.4 or newer, and Safari only allows the microphone on an `https` address, so the `app/` folder has to be hosted somewhere. It has not been tested on an iPad yet.
+**On an iPad:** it needs iPadOS 16.4 or newer, and Safari only allows the microphone on an `https` address, so use the hosted version. It has not been tested on an iPad yet.
 
 ## How to play
 
