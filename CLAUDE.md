@@ -1,4 +1,4 @@
-# Piano teacher
+# Piano Hero
 
 A browser app that teaches songs on a real piano. `README.md` explains it, and `PLAN.md` holds decisions and next steps.
 

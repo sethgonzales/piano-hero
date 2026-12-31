@@ -1,6 +1,6 @@
-# Piano teacher: plan
+# Piano Hero: plan
 
-"Piano teacher" is a placeholder name. Written 31 December 2026.
+Written 31 December 2026.
 
 ## Decisions
 

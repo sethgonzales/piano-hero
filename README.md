@@ -1,8 +1,8 @@
-# Piano teacher
+# Piano Hero
 
 Learn songs on a real piano. Notes fly down a neon runway toward the keys, the same notes light up on real sheet music, and the app listens through the microphone. If you haven't played the right note yet, the song waits for you.
 
-It runs in a web browser on a computer or an iPad. "Piano teacher" is a working title.
+It runs in a web browser on a computer or an iPad.
 
 > **Built on [notepadd](https://github.com/frankamp/notepadd) by Josh Frankamp.** The listening model that makes this possible, a small neural network that hears which piano keys were struck, comes from Josh's project. If you want to see how it works or train it on your own piano, start there.
 
