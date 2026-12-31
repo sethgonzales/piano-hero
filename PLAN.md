@@ -158,7 +158,6 @@ Help that fades, progress per song, trouble spots to repeat, MusicXML import, mo
 
 ## Next step
 
-1. Run the Listening check on the real piano, then put the app on an https address for the iPad.
+1. Run the Listening check on the real piano and try the hosted app on the iPad: https://sethgonzales.github.io/piano-hero/
 2. Import a MusicXML file from the device, for songs we may not include in the repo (Beatles, contemporary). Needs triplets and several rhythms in one hand.
 3. Practice tools: one hand at a time, and looping a few bars.
-4. Add screenshots to the README when the look is finished.

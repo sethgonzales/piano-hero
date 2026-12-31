@@ -5,7 +5,7 @@ A browser app that teaches songs on a real piano. `README.md` explains it, and `
 - Keep `README.md` true: update it in the same change whenever features, songs, settings, files or limits change.
 - The README credits notepadd by Josh Frankamp, with a link. Keep that credit and the third-party license files.
 - Seth edits the README by hand. Read it before changing it, edit only the lines that need it, and never undo or reword those changes.
-- Screenshots go in the README only when the design is finished.
+- README screenshots are in `screenshots/`. Retake them when the look of the app changes.
 - Plain HTML, CSS and JavaScript in `app/`. No build step, no CDN. It must stay fast on an older iPad.
 - No sounds from the app while it is listening.
 - Never put songs still under copyright in the repo.

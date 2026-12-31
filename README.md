@@ -6,7 +6,11 @@ It runs in a web browser on a computer or an iPad.
 
 > **Built on [notepadd](https://github.com/frankamp/notepadd) by Josh Frankamp.** The listening model that makes this possible, a small neural network that hears which piano keys were struck, comes from Josh's project. If you want to see how it works or train it on your own piano, start there.
 
-<!-- Screenshots go here when the design is finished: song menu, playing with full help, sheet only, results. -->
+![Playing Ode to Joy: notes fly down a neon runway to the keyboard, with the same notes lit on the sheet music above](screenshots/playing.png)
+
+| Pick a song | Sheet only | Results |
+| --- | --- | --- |
+| ![Song menu with levels, speeds and help settings](screenshots/menu.png) | ![Minuet in G with sheet music and no tiles](screenshots/reading.png) | ![Three stars, score and longest streak](screenshots/results.png) |
 
 ## What it does
 
