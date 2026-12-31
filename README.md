@@ -113,3 +113,7 @@ Everything happens in the browser. No sound is saved or sent anywhere, unless yo
 - **[Salamander Grand Piano](https://github.com/sfzinstruments/SalamanderGrandPiano) by Alexander Holm**, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/): the piano recordings the model was trained on. They are not included here.
 - **[ONNX Runtime Web](https://github.com/microsoft/onnxruntime) by Microsoft**, MIT: runs the model. License in `app/vendor/`.
 - **[Bravura](https://github.com/steinbergmedia/bravura) by Steinberg** and **[Oxanium](https://github.com/sevmeyer/oxanium) by Severin Meyer**, SIL Open Font License: the music and text fonts. Licenses in `app/fonts/`.
+
+## License
+
+The code written for Piano Hero is under the [MIT License](LICENSE). It does not cover the parts from other projects listed in Credits: `app/models/notes.onnx` and `app/tables.js` belong to notepadd, and the fonts and ONNX Runtime keep their own licenses.

@@ -5,7 +5,7 @@ Written 31 December 2026.
 ## Decisions
 
 - **Web app, not an iOS app.** One app for the computer and the iPad. No Apple signing, and the model already runs in a browser.
-- **Private use only.** Song licensing only matters if we share the app, or put songs in a public repo.
+- **Public repo, hosted on GitHub Pages.** `.github/workflows/pages.yml` publishes `app/` on every push to `main`. Our own code is MIT; the model and `tables.js` belong to notepadd. Because it is public, only public domain songs go in it.
 - **Acoustic piano, microphone only.** MIDI is dropped.
 - **iPad:** an older one, model unknown. The listening model needs iPadOS 16.4 or newer, and Safari needs an https address to allow the microphone.
 
