@@ -4,14 +4,16 @@ class Matcher {
   // Wait for these keys. Chord notes may arrive one after another.
   expect(midis) { this.want = midis; this.hit = new Set(); this.quiet = new Set(); this.peak = new Map(); this.began = this.latest = null; this.spoiled = false; }
   // sure: 88 chances that each key was just struck. sounding: 88 chances that it is ringing now.
+  // guess: the model's first answer, about 30 ms before sure. On its own it is often wrong, but we know which note to expect.
   // Returns the keys newly hit, and confident wrong ones to hint at.
-  hear(sure, sounding) {
+  hear(sure, sounding, guess) {
     const hits = [], wrong = [], big = this.want.length > 2;
     this.t++;
     // A key that has counted must fall quiet in the model before a new strike of it can count.
-    for (const m of this.ringing.keys()) if (sure[m - 21] < Matcher.QUIET) this.ringing.delete(m);
+    // The guess can fade before sure rises for the same strike, so it is also held for a moment.
+    for (const [m, t] of this.ringing) if (this.t - t > Matcher.HOLD && sure[m - 21] < Matcher.QUIET && !(guess && guess[m - 21] > Matcher.QUIET)) this.ringing.delete(m);
     const take = m => { this.hit.add(m); this.ringing.set(m, this.t); this.began = this.began || this.t; this.latest = this.t; hits.push(m); };
-    for (const m of this.want) if (!this.hit.has(m) && !this.ringing.has(m) && sure[m - 21] > Matcher.HEARD) take(m);
+    for (const m of this.want) if (!this.hit.has(m) && !this.ringing.has(m) && (sure[m - 21] > Matcher.HEARD || guess && guess[m - 21] > Matcher.QUICK)) take(m);
     for (let k = 0; k < 88; k++) {
       const m = k + 21;
       if (sure[k] < Matcher.LIKELY || this.want.includes(m) || this.ringing.has(m)) continue;
@@ -38,8 +40,10 @@ class Matcher {
   }
 }
 Matcher.HEARD = 0.2;   // low, because we already know which note to listen for
+Matcher.QUICK = 0.85;  // for the first guess. At 0.5 more wrong notes get through
 Matcher.QUIET = 0.1;
 Matcher.FAINT = 0.03;
+Matcher.HOLD = 7;      // about 0.1 s
 Matcher.LIKELY = 0.5;
 Matcher.CERTAIN = 0.8;
 Matcher.PATIENCE = 12; // about 0.2 s

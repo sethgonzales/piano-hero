@@ -24,7 +24,7 @@
     const say = t => { $('say').textContent = t; }, step = () => steps[at];
     const again = (el, cls) => { el.classList.remove('go', 'big', 'bump', 'lost', 'turn'); void el.offsetWidth; el.classList.add(cls); };
     const saved = id => { try { return JSON.parse(localStorage.getItem('best-' + id)) || null; } catch { return null; } };
-    const key = () => `${song.id}-${level}`;
+    const key = () => `${song.id}-${level}`, head = () => $('hud').offsetHeight || 88; // the height of the top bar
 
     function load() {
       piece = Songs.arrange(song, level); ({ notes, steps, end } = piece);
@@ -70,9 +70,9 @@
       at++; waitFrom = 0; slip = false; oops = null; say('');
       match.expect(step() ? step().notes.map(n => n.midi) : []); hud();
     }
-    function hear({ sure, sounding }) {
+    function hear({ sure, sounding, guess }) {
       if (!playing || !step() || Piano.ringing) return; // the microphone is hearing a key tapped on screen
-      const now = performance.now(), r = match.hear(sure, sounding);
+      const now = performance.now(), r = match.hear(sure, sounding, guess);
       if (r.hits.length) struck(r.hits);
       if (r.done) return finishStep(now);
       if (r.wrong.length && now - lastHit > GRACE) { if (!slip) slipAt = now; slip = true; mistake(r.wrong[0], now); say(`That sounded like ${full(r.wrong[0], song.key)}. ${retry()}`); }
@@ -98,7 +98,7 @@
 
     // The staff stays still, like a printed page. Only the marker moves, until the line is finished and turns.
     function paper(now) {
-      const w = $('fall').clientWidth, h = $('fall').clientHeight, only = help === 3, room = only ? h - 88 - Math.min(180, h * .22) - 24 : h * .26, rows = only ? 2 : 1;
+      const w = $('fall').clientWidth, h = $('fall').clientHeight, only = help === 3, room = only ? h - head() - Math.min(180, h * .22) - 24 : h * .26, rows = only ? 2 : 1;
       if (oops && now > oops.until) oops = null;
       page = Sheet.plan(music, w, room, rows, only ? 17 : 13);
       const due = step() ? step().beat : end, sig = [w, h, help, due, [...match.hit], oops && oops.m, fonts, Draw.sharp].join();
@@ -128,7 +128,7 @@
       const demo = !$('menu').hidden; // behind the menu, the chosen song drifts past
       if (!demo) paper(now);
       const stuck = waitFrom && now - waitFrom > 4000; // sheet only: the key lights up if you need it
-      Draw.stage($('fall'), { top: demo ? $('fall').clientHeight * .12 : 88 + page.h, tiles: demo || help < 3, keys: help < 3 || stuck, notes, pos: demo ? now / 1400 % (end + 9) - 9 : pos, span: Draw.range(notes.map(n => n.midi)), next: !demo && step() ? step().notes : [], hit: match.hit, bar: piece.bar, ahead: piece.ahead, name: Songs.name, names: help === 1 || demo || !!stuck, demo, tier: MULTI(streak) - 1, waiting: !!waitFrom }, now, dt);
+      Draw.stage($('fall'), { top: demo ? $('fall').clientHeight * .12 : head() + page.h, tiles: demo || help < 3, keys: help < 3 || stuck, notes, pos: demo ? now / 1400 % (end + 9) - 9 : pos, span: Draw.range(notes.map(n => n.midi)), next: !demo && step() ? step().notes : [], hit: match.hit, bar: piece.bar, ahead: piece.ahead, name: Songs.name, names: help === 1 || demo || !!stuck, demo, tier: MULTI(streak) - 1, waiting: !!waitFrom }, now, dt);
     }
 
     function menu() {

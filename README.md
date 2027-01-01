@@ -85,7 +85,7 @@ Songs are short text entries in `app/songs.js`:
 ## How it works
 
 1. The microphone's sound goes to the listening model 16 milliseconds at a time.
-2. The model gives the chance that each of the 88 keys was just struck.
+2. The model gives the chance that each of the 88 keys was just struck: a quick guess first, then a surer answer about 30 ms later. A confident guess at the right note is enough.
 3. The app already knows which notes come next, so it only has to ask "were *these* played?". That is much easier than naming every note from scratch.
 4. When they were, the song moves on.
 

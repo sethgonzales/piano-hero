@@ -23,7 +23,7 @@ async function run() {
     for (const n of session.outputNames) if (n.startsWith('next')) state['state' + n.slice(4)] = out[n];
     let sum = 0;
     for (const v of pcm) sum += v * v;
-    postMessage({ type: 'step', sure: out.sure.data.slice(), sounding: out.sounding.data.slice(), pcm, level: Math.sqrt(sum / 256), cost: performance.now() - t, behind: queue.length });
+    postMessage({ type: 'step', guess: out.guess.data.slice(), sure: out.sure.data.slice(), sounding: out.sounding.data.slice(), pcm, level: Math.sqrt(sum / 256), cost: performance.now() - t, behind: queue.length });
   }
   busy = false;
 }
