@@ -107,7 +107,7 @@ Everything happens in the browser. No sound is saved or sent anywhere, unless yo
 
 - Measured only with recorded piano samples so far. A real piano in a real room may be harder to hear.
 - It sometimes accepts a note played in the wrong octave.
-- In chords of three or more notes, it can miss one, or let a wrong one through (about 1 in 20 in tests).
+- In chords of three or more notes, it can miss one, or let a wrong one through (about 1 in 8 in tests).
 - The sheet music doesn't handle triplets, repeats, or two different rhythms in one hand.
 - There are no sound effects, because the microphone would hear them. Keys tapped on screen do sound, and the app stops listening to your piano until they fade.
 

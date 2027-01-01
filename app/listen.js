@@ -45,8 +45,10 @@ const Listen = (() => {
       await soon(ctx.resume(), 1000);
       for (let i = 0; i < 30 && !sound; i++) { await soon(new Promise(() => {}), 100); wake(); }
       const track = stream.getAudioTracks()[0], facts = `(${ctx.state}, ${ctx.sampleRate} Hz, ${blocks} blocks${track.muted ? ', muted' : ''})`;
-      if (!blocks) throw new Error(`The microphone is on, but no sound is reaching the app. Try again. ${facts}`);
-      if (!sound) throw new Error(`The microphone is on but completely silent. Check that it isn't muted, covered or in use by another app, then try again. ${facts}`);
+      if (!sound) {
+        console.warn('No sound from the microphone', facts);
+        throw new Error(blocks ? 'The microphone is silent. It may be muted or in use.' : 'No sound is reaching the app. Try again.');
+      }
       ready = true;
     } catch (e) {
       stop();
