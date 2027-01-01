@@ -49,6 +49,8 @@ Cyan is the right hand and pink is the left. Simple songs that stay in one hand 
 
 A streak ends on a wrong note or a skip, never on a pause. Streaks of 5, 10 and 20 multiply your score by 2, 3 and 4.
 
+No piano nearby? Tap the keys on screen. They sound like a real piano, and you can press several at once.
+
 If a note you played isn't heard, play it again or press **Skip note**. The **Listening check** on the menu plays through 36 notes and chords and shows how well the app hears your piano.
 
 ## Songs
@@ -96,6 +98,7 @@ Everything happens in the browser. No sound is saved or sent anywhere, unless yo
 | `app/songs.js` | The songs and their levels |
 | `app/sheet.js` | Draws the sheet music |
 | `app/draw.js` | The runway, keyboard and light effects |
+| `app/piano.js`, `app/models/iowa.*` | The sound of the keys on screen |
 | `app/app.js` | The game, menus and listening check |
 | `serve.js` | A small local web server |
 | `experiments/` | Tests. The listening ones also need piano samples, from notepadd's `prototypes` folder |
@@ -106,7 +109,7 @@ Everything happens in the browser. No sound is saved or sent anywhere, unless yo
 - It sometimes accepts a note played in the wrong octave.
 - In chords of three or more notes, it can miss one, or let a wrong one through (about 1 in 20 in tests).
 - The sheet music doesn't handle triplets, repeats, or two different rhythms in one hand.
-- There are no sound effects, because the microphone would hear them.
+- There are no sound effects, because the microphone would hear them. Keys tapped on screen do sound, and the app stops listening to your piano until they fade.
 
 ## Planned
 
@@ -119,6 +122,7 @@ Everything happens in the browser. No sound is saved or sent anywhere, unless yo
 
 - **[notepadd](https://github.com/frankamp/notepadd) by Josh Frankamp:** the listening model (`app/models/notes.onnx`), the code that prepares sound for it (`app/tables.js`), and the ideas behind waiting for the right note and showing wrong ones on the staff.
 - **[Salamander Grand Piano](https://github.com/sfzinstruments/SalamanderGrandPiano) by Alexander Holm**, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/): the piano recordings the model was trained on. They are not included here.
+- **[University of Iowa Musical Instrument Samples](https://theremin.music.uiowa.edu/MIS.html):** the piano you hear when you tap the keys on screen (`app/models/iowa.pcm`), shortened and resampled.
 - **[ONNX Runtime Web](https://github.com/microsoft/onnxruntime) by Microsoft**, MIT: runs the model. License in `app/vendor/`.
 - **[Bravura](https://github.com/steinbergmedia/bravura) by Steinberg** and **[Oxanium](https://github.com/sevmeyer/oxanium) by Severin Meyer**, SIL Open Font License: the music and text fonts. Licenses in `app/fonts/`.
 

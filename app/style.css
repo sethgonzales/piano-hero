@@ -7,7 +7,7 @@ html, body { height: 100%; margin: 0; overflow: hidden; }
 body { background: var(--night); color: var(--text); font: 500 17px/1.4 Oxanium, system-ui, sans-serif; touch-action: manipulation; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
 main { position: absolute; inset: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); display: flex; flex-direction: column; }
 canvas { display: block; width: 100%; }
-#fall { position: absolute; inset: 0; height: 100%; }
+#fall { position: absolute; inset: 0; height: 100%; touch-action: none; }
 h1 { margin: 0; font-weight: 700; font-size: clamp(30px, 5vw, 52px); line-height: 1.1; }
 button { font: inherit; font-weight: 600; color: var(--text); background: var(--panel); border: 1.5px solid var(--edge); border-radius: 10px; padding: 8px 16px; min-height: 46px; transition: transform .12s, border-color .12s, box-shadow .12s; }
 button:active { transform: scale(.96); }

@@ -71,7 +71,7 @@
       match.expect(step() ? step().notes.map(n => n.midi) : []); hud();
     }
     function hear({ sure, sounding }) {
-      if (!playing || !step()) return;
+      if (!playing || !step() || Piano.ringing) return; // the microphone is hearing a key tapped on screen
       const now = performance.now(), r = match.hear(sure, sounding);
       if (r.hits.length) struck(r.hits);
       if (r.done) return finishStep(now);
@@ -143,7 +143,7 @@
     const pick = (id, fn) => { $(id).onclick = e => { const b = e.target.closest('[data-v]'); if (!b) return; for (const q of $(id).children) q.setAttribute('aria-pressed', q === b); fn(+b.dataset.v); }; };
     pick('lvl', v => { level = v; menu(); }); pick('speed', v => { speed = v; }); pick('help', v => { help = v; $('note').textContent = HELP[v]; });
     async function begin() {
-      $('go').disabled = true;
+      $('go').disabled = true; Piano.load();
       const ok = await micOn(t => { $('note').textContent = t; }), why = $('note').textContent;
       $('go').disabled = false;
       load(); show(null); say(ok ? '' : `${why} You can still tap the keys on screen.`);
@@ -154,7 +154,7 @@
     $('skip').onclick = () => { if (playing && step()) { lose(); advance(); } };
     document.querySelectorAll('.again').forEach(b => b.onclick = () => { load(); show(null); });
     document.querySelectorAll('.songs').forEach(b => b.onclick = menu);
-    $('fall').onpointerdown = e => { const b = $('fall').getBoundingClientRect(), m = Draw.keyAt(e.clientX - b.left, e.clientY - b.top); if (m !== null) tap(m); };
+    $('fall').onpointerdown = e => { const b = $('fall').getBoundingClientRect(), m = Draw.keyAt(e.clientX - b.left, e.clientY - b.top); if (m === null) return; if (playing) Piano.down(m, e.pointerId); tap(m); };
     document.addEventListener('visibilitychange', () => { if (document.hidden && playing) show('paused'); });
     menu();
     return { hear, frame, tap, menu, get state() { return { at, of: steps.length, playing, pos, streak, longest, score, clean, want: match.want, text: $('say').textContent }; } };
